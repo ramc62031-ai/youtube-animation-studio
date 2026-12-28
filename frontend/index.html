@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katha3D Studio — Autonomous YouTube 3D Animation AI Agent</title>
+  <meta name="description" content="Modular 9-agent AI studio converting Hindi story ideas into verified, playable 3D animated YouTube Shorts and long-form MP4 videos." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8a035'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%2316130d'%3EK3%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Left Studio Navigation Rail -->
+    <aside class="studio-rail" aria-label="Studio navigation">
+      <div class="brand-mark">
+        <div class="brand-emblem" aria-hidden="true">K3</div>
+        <div class="brand-copy">
+          <div class="brand-title">Katha3D Studio</div>
+          <div class="brand-sub">9-Agent Animation Engine</div>
+        </div>
+      </div>
+
+      <nav class="rail-nav" id="railNav">
+        <button class="nav-item active" data-view="projects" id="nav-projects">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>Projects</span>
+        </button>
+        <button class="nav-item" data-view="story" id="nav-story">
+          <span class="nav-icon" aria-hidden="true">✎</span>
+          <span>Story &amp; Script</span>
+        </button>
+        <button class="nav-item" data-view="characters" id="nav-characters">
+          <span class="nav-icon" aria-hidden="true">◉</span>
+          <span>Character Library</span>
+        </button>
+        <button class="nav-item" data-view="storyboard" id="nav-storyboard">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span>Storyboard &amp; Render</span>
+        </button>
+        <button class="nav-item" data-view="preview" id="nav-preview">
+          <span class="nav-icon" aria-hidden="true">▷</span>
+          <span>Preview &amp; Export</span>
+        </button>
+        <button class="nav-item" data-view="settings" id="nav-settings">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span>API Settings</span>
+          <span class="nav-dot" id="settingsAlertDot" title="Video API credentials missing"></span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="status-card" id="railReadiness">
+          <div class="status-row">
+            <span class="status-label">Video API</span>
+            <span class="status-value" id="railVideoStatus">Checking…</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">LLM Agents</span>
+            <span class="status-value" id="railLlmStatus">Checking…</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">FFmpeg</span>
+            <span class="status-value" id="railFfmpegStatus">Checking…</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Studio Workspace -->
+    <div class="studio-main">
+      <header class="studio-topbar">
+        <div class="topbar-left">
+          <h1 class="topbar-title" id="topbarTitle">Studio Projects</h1>
+          <div class="topbar-meta" id="topbarMeta">Select or create a Hindi 3D animated YouTube project.</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btnQuickNewProject" type="button">+ New Project</button>
+          <button class="btn btn-secondary" id="btnRunPreproduce" type="button" disabled>Run Story Agents</button>
+          <button class="btn btn-primary" id="btnGenerateVideo" type="button" disabled>Generate Video</button>
+        </div>
+      </header>
+
+      <div class="credential-banner hidden" id="missingKeyBanner" role="alert">
+        <div class="banner-text">
+          <strong>Video API credentials required for real clip generation.</strong>
+          <span id="missingKeyBannerDetail">No fake or simulated clips will ever be created. Configure Gemini Omni, Runway, or Replicate to render real MP4 scenes.</span>
+        </div>
+        <button class="btn btn-danger-outline btn-sm" id="btnBannerConfigure" type="button">Configure API Keys</button>
+      </div>
+
+      <main class="workspace-content" id="workspaceContent">
+        <!-- Populated dynamically by src/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Modal Root -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="modalPanel"></div>
+  </div>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
