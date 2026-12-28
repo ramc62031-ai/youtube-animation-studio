@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katha3D Studio — Autonomous YouTube 3D Animation AI</title>
+  <meta name="description" content="Katha3D Studio: Modular 9-agent AI animation studio turning Hindi story ideas into YouTube 3D animated Shorts (9:16) and Long-form (16:9) videos." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8a035'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%2316130d'%3EK3%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #121316;
+      --bg-surface: #1c1f26;
+      --bg-elevated: #232730;
+      --bg-input: #14161b;
+      --border: rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.16);
+      --text: #f2efe9;
+      --text-2: #a8adb8;
+      --text-3: #767c89;
+      --amber: #e8a035;
+      --amber-bright: #f4b956;
+      --amber-soft: rgba(232,160,53,0.14);
+      --teal: #2fa4a9;
+      --teal-soft: rgba(47,164,169,0.15);
+      --coral: #e05a4e;
+      --coral-soft: rgba(224,90,78,0.14);
+      --green: #6db37d;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 18% 0%, #201c16 0%, var(--bg-canvas) 48%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .emblem {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(145deg, #f3b855, #d4831f);
+      color: #16130d; font-weight: 700; display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(232,160,53,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+    .brand span { font-size: 12px; color: var(--text-3); }
+    .notice {
+      margin-top: 22px; padding: 14px 18px; border-radius: 12px;
+      background: var(--coral-soft); border: 1px solid rgba(224,90,78,0.38);
+      font-size: 13.5px; color: #f8dad6;
+    }
+    .hero { margin: 32px 0 28px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: start; }
+    .hero h2 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.03em; }
+    .hero p { margin: 0 0 20px; color: var(--text-2); font-size: 15px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px;
+      border-radius: 7px; text-decoration: none; font-weight: 600; font-size: 13.5px;
+      border: 1px solid transparent; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--amber); color: #16120b; }
+    .btn-primary:hover { background: var(--amber-bright); }
+    .btn-secondary { background: var(--bg-elevated); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: #2d323e; }
+    .panel {
+      background: linear-gradient(180deg, #1f222a 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 10px 28px rgba(0,0,0,0.28);
+    }
+    .panel h3 { margin: 0 0 12px; font-size: 15px; letter-spacing: -0.01em; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    section { margin-top: 28px; }
+    .section-title { margin: 0 0 14px; font-size: 18px; letter-spacing: -0.015em; }
+    .tile {
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px;
+    }
+    .tile strong { display: block; font-size: 13.5px; margin-bottom: 4px; }
+    .tile p { margin: 0; font-size: 12.5px; color: var(--text-2); }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 4px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      background: var(--amber-soft); color: var(--amber-bright); margin-bottom: 8px;
+    }
+    .badge.teal { background: var(--teal-soft); color: #6ad3d7; }
+    .char-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 700; font-size: 18px; color: #16130d; flex-shrink: 0;
+    }
+    pre {
+      margin: 10px 0 0; padding: 12px; border-radius: 8px;
+      background: #0f1115; border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 12px; color: #d8dce6;
+      overflow-x: auto; line-height: 1.5;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-3); }
+    .backend-row { display: flex; gap: 8px; margin-top: 10px; }
+    input[type="url"] {
+      flex: 1; background: #0f1115; border: 1px solid var(--border); color: var(--text);
+      padding: 9px 12px; border-radius: 7px; font-family: var(--font-mono); font-size: 12.5px;
+    }
+    #checkResult { margin-top: 10px; font-size: 12.5px; font-family: var(--font-mono); color: var(--text-2); }
+    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 860px) {
+      .hero, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="emblem">K3</div>
+        <div>
+          <h1>Katha3D Studio</h1>
+          <span>Autonomous 9-Agent YouTube 3D Animation AI</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-secondary" href="https://github.com/ramc62031-ai/youtube-animation-studio">View Repository</a>
+        <a class="btn btn-primary" href="#deploy">Run Full Studio</a>
+      </div>
+    </header>
+
+    <div class="notice" role="note">
+      <strong>Static GitHub Pages Preview:</strong> GitHub Pages only serves static HTML/CSS/JS. It cannot execute the Python/FastAPI backend, SQLite database, Fernet API key vault, live video-generation API calls, or FFmpeg MP4 rendering. No fake videos are shown here—use Docker, Render, Google Cloud Run, or your local machine (below) to run the full studio.
+    </div>
+
+    <div class="hero">
+      <div>
+        <h2>Turn a Hindi Story Idea into a Verified 3D Animated YouTube MP4</h2>
+        <p>
+          A modular 9-agent production studio designed for family-friendly, Pixar-inspired original 3D animation in Hindi—supporting both <strong>9:16 YouTube Shorts</strong> and <strong>16:9 Long-form</strong> videos with real video API integrations (Gemini Omni 1.2 Flash, Runway Dev, Replicate) and local FFmpeg assembly.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#deploy">Self-Host / Deploy Backend</a>
+          <a class="btn btn-secondary" href="https://github.com/ramc62031-ai/youtube-animation-studio/blob/main/ARCHITECTURE.md">Read Architecture</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Connect to a Running Studio Backend</h3>
+        <p style="margin:0; font-size:13px; color:var(--text-2);">
+          If you deployed the FastAPI backend (via Docker, Render, Cloud Run, or local machine), check its <code style="font-family:var(--font-mono)">/api/health</code> status here:
+        </p>
+        <div class="backend-row">
+          <input id="backendUrl" type="url" placeholder="https://your-katha3d-backend.example.com" />
+          <button class="btn btn-secondary" id="btnCheck" type="button">Check</button>
+        </div>
+        <div id="checkResult">No backend URL entered.</div>
+      </div>
+    </div>
+
+    <section>
+      <h2 class="section-title">9-Agent Production Team</h2>
+      <div class="grid-3">
+        <div class="tile"><span class="badge">PRE-PRODUCTION · 1</span><strong>Story Writer Agent</strong><p>Original family-friendly Hindi hook, 3-act outline, synopsis, and moral takeaway.</p></div>
+        <div class="tile"><span class="badge">PRE-PRODUCTION · 2</span><strong>Character Design Agent</strong><p>Consistent character bibles, master prompts, negative continuity prompts, and world locations.</p></div>
+        <div class="tile"><span class="badge">PRE-PRODUCTION · 3</span><strong>Script &amp; Scene Planner Agent</strong><p>Timed single-action shots with framing, camera movement, lighting, Hindi dialogue, and self-contained prompts.</p></div>
+        <div class="tile"><span class="badge">PRE-PRODUCTION · 4</span><strong>YouTube Publishing Agent</strong><p>3 title options, SEO description, tags, hashtags, thumbnail prompt, pinned comment, and AI disclosure reminder.</p></div>
+        <div class="tile"><span class="badge teal">PRODUCTION · 5</span><strong>Video Generation Agent</strong><p>Calls real APIs (Gemini Omni 1.2 Flash, Runway Dev, Replicate) with reference images, retry, and ffprobe validation.</p></div>
+        <div class="tile"><span class="badge teal">PRODUCTION · 6</span><strong>Hindi Voice Generation Agent</strong><p>ElevenLabs, OpenAI gpt-4o-mini-tts, or Edge Neural Hindi TTS with speaker voice casting.</p></div>
+        <div class="tile"><span class="badge teal">PRODUCTION · 7</span><strong>Music &amp; Sound Effects Agent</strong><p>Original royalty-free procedural WAV score matched to mood plus optional ElevenLabs AI SFX.</p></div>
+        <div class="tile"><span class="badge teal">PRODUCTION · 8</span><strong>Video Editing Agent</strong><p>FFmpeg assembly to 1080×1920 or 1920×1080 @ 24fps with voice sync, ducked BGM, and Noto Sans Devanagari subtitles.</p></div>
+        <div class="tile"><span class="badge teal">PRODUCTION · 9</span><strong>Quality Control Agent</strong><p>Real ffprobe check, aspect ratio check, black-frame &amp; silence scan, and prompt continuity verification.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Starter Original Character Library</h2>
+      <div class="grid-3">
+        <div class="panel">
+          <div class="char-head">
+            <div class="avatar" style="background:#e8a035;">A</div>
+            <div><strong>Aarav (आरव)</strong><div style="font-size:12px;color:var(--text-3);">Curious Young Inventor · 9 yrs</div></div>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--text-2);">Mustard-yellow knit hoodie, rolled sleeves, slate cargo shorts, teal sneakers, leather tool satchel. Voice: <code style="font-family:var(--font-mono)">hi-IN-MadhurNeural</code>.</p>
+        </div>
+        <div class="panel">
+          <div class="char-head">
+            <div class="avatar" style="background:#2fa4a9;">C</div>
+            <div><strong>Chikoo (चीकू)</strong><div style="font-size:12px;color:var(--text-3);">Loyal Mini Helper Robot</div></div>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--text-2);">Cream ceramic rounded shell, brass joints, curved dark visor with glowing teal circular eyes, tiny copper antenna. Voice: <code style="font-family:var(--font-mono)">hi-IN-SwaraNeural</code>.</p>
+        </div>
+        <div class="panel">
+          <div class="char-head">
+            <div class="avatar" style="background:#7bae7f;">D</div>
+            <div><strong>Dadi (दादी)</strong><div style="font-size:12px;color:var(--text-3);">Wise Storyteller Grandmother · 68 yrs</div></div>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--text-2);">Round gold spectacles, silver-streaked bun with jasmine clip, sage-green cotton kurta, marigold-bordered shawl. Voice: <code style="font-family:var(--font-mono)">hi-IN-SwaraNeural</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="deploy">
+      <h2 class="section-title">Run the Full Working Studio (with Backend &amp; FFmpeg)</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Local Machine (macOS / Linux / Windows)</h3>
+          <pre>git clone https://github.com/ramc62031-ai/youtube-animation-studio.git
+cd youtube-animation-studio
+pip install -r backend/requirements.txt
+
+# macOS / Linux / WSL / Git Bash
+./start.sh
+
+# Windows PowerShell
+cd backend
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000</pre>
+        </div>
+        <div class="panel">
+          <h3>Docker / Cloud Host (Render, Railway, Cloud Run)</h3>
+          <pre>docker build -t katha3d-studio .
+docker run -p 8000:8000 -v $(pwd)/data:/app/data katha3d-studio
+
+# Or deploy directly on Render using the included render.yaml</pre>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px;">
+        <h3>Required API Keys (Configured Safely in the App's Encrypted Vault)</h3>
+        <table>
+          <thead><tr><th>Key</th><th>Provider</th><th>Unlocks</th></tr></thead>
+          <tbody>
+            <tr><td><code>GEMINI_API_KEY</code></td><td>Google Gemini API</td><td>Live Story Agents (<code>gemini-flash-lite-latest</code> default) &amp; <strong>Gemini Omni 1.2 Flash</strong> real video</td></tr>
+            <tr><td><code>RUNWAY_API_KEY</code></td><td>Runway Dev API</td><td>Real video via <code>gen4.5</code>, <code>gen4_turbo</code>, or <code>kling_4_flash</code></td></tr>
+            <tr><td><code>REPLICATE_API_TOKEN</code></td><td>Replicate API</td><td>Real video via configurable model slug (e.g. <code>minimax/video-01</code>, <code>wan-video/wan-2.6-i2v</code>)</td></tr>
+            <tr><td><code>OPENAI_API_KEY</code></td><td>OpenAI API (optional)</td><td><code>gpt-4o-mini</code> LLM, <code>gpt-4o-mini-tts</code> Hindi voice, <code>gpt-image-1</code> reference sheets</td></tr>
+            <tr><td><code>ELEVENLABS_API_KEY</code></td><td>ElevenLabs (optional)</td><td><code>eleven_multilingual_v2</code> Hindi voiceover &amp; <code>eleven_text_to_sound_v2</code> AI SFX</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Katha3D Studio · Real Video APIs + FFmpeg + Fernet Secret Vault</span>
+      <a style="color:var(--amber-bright);text-decoration:none;" href="https://github.com/ramc62031-ai/youtube-animation-studio">github.com/ramc62031-ai/youtube-animation-studio</a>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById("btnCheck");
+    const inp = document.getElementById("backendUrl");
+    const out = document.getElementById("checkResult");
+    btn.addEventListener("click", async () => {
+      const raw = inp.value.trim().replace(/\/+$/, "");
+      if (!raw) { out.textContent = "Enter your deployed backend URL first."; return; }
+      out.textContent = "Checking " + raw + "/api/health …";
+      try {
+        const res = await fetch(raw + "/api/health");
+        const data = await res.json();
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        out.style.color = "#94d8a3";
+        out.textContent = "Online! FFmpeg: " + data.ffmpeg_available + " | Agents: " + (data.agents || []).length + " | Video API Ready: " + Boolean(data.readiness && data.readiness.video_ready);
+      } catch (err) {
+        out.style.color = "#f6a098";
+        out.textContent = "Could not reach backend (" + err.message + "). Verify CORS, HTTPS, and that the server is running.";
+      }
+    });
+  </script>
+</body>
+</html>

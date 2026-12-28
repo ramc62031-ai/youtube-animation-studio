@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: katha3d-youtube-animation-studio
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: STUDIO_HOST
+        value: 0.0.0.0
+      - key: DEFAULT_VIDEO_PROVIDER
+        value: gemini_omni
+      - key: DEFAULT_LLM_PROVIDER
+        value: gemini
+      - key: DEFAULT_TTS_PROVIDER
+        value: edge_tts
+      - key: DEFAULT_SFX_PROVIDER
+        value: procedural
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: RUNWAY_API_KEY
+        sync: false
+      - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false

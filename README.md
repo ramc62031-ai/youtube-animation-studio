@@ -78,6 +78,15 @@ Tests verify:
 - Real FFmpeg `9:16` Shorts and `16:9` Long-form assembly with Devanagari ASS subtitles, procedural WAV score, `ffprobe` inspection, and QC scans (using temporary pytest fixtures only)
 - FastAPI REST contract including HTTP `428` render blocking and `404` unverified video protection
 
+## Hosting Options
+
+- **GitHub Pages (Static Preview Only):** `docs/index.html` is deployed via `.github/workflows/pages.yml` (`Settings → Pages → Source: GitHub Actions`). GitHub Pages cannot run Python/FastAPI, SQLite, encrypted key storage, or FFmpeg MP4 rendering.
+- **Full Working Studio (Docker / Render / Cloud Run / Railway):** Use the included [Dockerfile](Dockerfile) or [render.yaml](render.yaml) to host the complete backend, dashboard, and FFmpeg assembly engine:
+  ```bash
+  docker build -t katha3d-studio .
+  docker run -p 8000:8000 -v $(pwd)/data:/app/data katha3d-studio
+  ```
+
 ## Project Architecture
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module diagram and data flow.
