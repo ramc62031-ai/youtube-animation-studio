@@ -30,6 +30,8 @@ This application **never creates fake video clips, simulated renders, or placeho
 
 ## Quick Start
 
+### macOS / Linux / WSL / Git Bash
+
 ```bash
 cd youtube-animation-studio
 pip install -r backend/requirements.txt
@@ -37,7 +39,16 @@ chmod +x start.sh
 ./start.sh
 ```
 
-Open **http://127.0.0.1:8000** in your browser.
+### Windows PowerShell
+
+```powershell
+cd youtube-animation-studio\backend
+pip install -r requirements.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Then open **http://127.0.0.1:8000** in your browser.  
+If port `8000` is already in use, run `STUDIO_PORT=8080 ./start.sh` (or pass `--port 8080` on Windows).
 
 ## API Key Configuration (Secure Vault)
 
@@ -45,7 +56,7 @@ Configure keys either inside the dashboard under **API Settings** (encrypted at 
 
 | Key | Purpose | Required For |
 | --- | --- | --- |
-| `GEMINI_API_KEY` | Google Gemini `gemini-3.8-flash` (LLM) + **Gemini Omni 1.2 Flash** (real video with native audio & up to 6 reference images) | Live Story Agents & Gemini Omni video |
+| `GEMINI_API_KEY` | Google Gemini (`gemini-flash-lite-latest` default LLM; switchable in API Settings) + **Gemini Omni 1.2 Flash** (real video with native audio & up to 6 reference images) | Live Story Agents & Gemini Omni video |
 | `RUNWAY_API_KEY` | Runway Dev API (`gen4.5`, `gen4_turbo`, `kling_4_flash`) | Runway video generation |
 | `REPLICATE_API_TOKEN` | Replicate Video API (`minimax/video-01`, `wan-video/wan-2.6-i2v`, etc.) | Replicate video generation |
 | `OPENAI_API_KEY` | `gpt-4o-mini` (LLM), `gpt-4o-mini-tts` (Hindi voice), `gpt-image-1` (optional character reference sheets) | Optional LLM / TTS / Reference Images |

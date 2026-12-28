@@ -841,7 +841,7 @@ function renderSettingsView() {
   const keys = s?.keys || {};
   const cfg = s?.config || {};
   const keyDefs = [
-    { name: "GEMINI_API_KEY", label: "Google Gemini API Key", desc: "Powers live Story/Script agents (gemini-3.8-flash) AND real 3D video generation via Gemini Omni 1.2 Flash (paid tier, up to 6 ref images).", test: "gemini_omni" },
+    { name: "GEMINI_API_KEY", label: "Google Gemini API Key", desc: "Powers live Story/Script agents (default gemini-flash-lite-latest, switchable below) AND real 3D video generation via Gemini Omni 1.2 Flash (paid tier, up to 6 ref images).", test: "gemini_omni" },
     { name: "RUNWAY_API_KEY", label: "Runway Dev API Key", desc: "Real video generation via Runway Gen-4.5 / Gen-4 Turbo / Kling 4 Flash.", test: "runway" },
     { name: "REPLICATE_API_TOKEN", label: "Replicate API Token", desc: "Real video generation for configurable models like minimax/video-01 or wan-video/wan-2.6-i2v.", test: "replicate" },
     { name: "OPENAI_API_KEY", label: "OpenAI API Key", desc: "Optional LLM planning (gpt-4o-mini), expressive Hindi TTS (gpt-4o-mini-tts), and character reference sheets (gpt-image-1).", test: "openai" },
@@ -891,8 +891,18 @@ function renderSettingsView() {
             <div class="form-field">
               <label for="cfgLlmProvider">Story &amp; Script LLM Provider</label>
               <select id="cfgLlmProvider">
-                <option value="gemini" ${cfg.llm_provider === "gemini" ? "selected" : ""}>Google Gemini (gemini-3.8-flash)</option>
+                <option value="gemini" ${cfg.llm_provider === "gemini" ? "selected" : ""}>Google Gemini (Interactions API)</option>
                 <option value="openai" ${cfg.llm_provider === "openai" ? "selected" : ""}>OpenAI (gpt-4o-mini)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="cfgGeminiLlmModel">Gemini LLM Model</label>
+              <select id="cfgGeminiLlmModel">
+                <option value="gemini-flash-lite-latest" ${cfg.gemini_llm_model === "gemini-flash-lite-latest" ? "selected" : ""}>gemini-flash-lite-latest (Fast, Recommended)</option>
+                <option value="gemini-flash-latest" ${cfg.gemini_llm_model === "gemini-flash-latest" ? "selected" : ""}>gemini-flash-latest</option>
+                <option value="gemini-3.8-flash" ${cfg.gemini_llm_model === "gemini-3.8-flash" ? "selected" : ""}>gemini-3.8-flash</option>
+                <option value="gemini-4-neon" ${cfg.gemini_llm_model === "gemini-4-neon" ? "selected" : ""}>gemini-4-neon</option>
+                <option value="gemini-4-carbon" ${cfg.gemini_llm_model === "gemini-4-carbon" ? "selected" : ""}>gemini-4-carbon</option>
               </select>
             </div>
             <div class="form-field">
@@ -941,6 +951,7 @@ function renderSettingsView() {
     const config = {
       video_provider: document.getElementById("cfgVideoProvider").value,
       llm_provider: document.getElementById("cfgLlmProvider").value,
+      gemini_llm_model: document.getElementById("cfgGeminiLlmModel").value,
       tts_provider: document.getElementById("cfgTtsProvider").value,
       sfx_provider: document.getElementById("cfgSfxProvider").value,
       runway_video_model: document.getElementById("cfgRunwayModel").value,

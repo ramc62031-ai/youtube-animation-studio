@@ -78,7 +78,7 @@ MANAGED_CONFIG_DEFAULTS: Dict[str, str] = {
     "runway_video_model": "gen4.5",
     "replicate_video_model": os.environ.get("REPLICATE_VIDEO_MODEL", "minimax/video-01"),
     "llm_provider": os.environ.get("DEFAULT_LLM_PROVIDER", "gemini"),
-    "gemini_llm_model": "gemini-3.8-flash",
+    "gemini_llm_model": "gemini-flash-lite-latest",
     "openai_llm_model": "gpt-4o-mini",
     "tts_provider": os.environ.get("DEFAULT_TTS_PROVIDER", "edge_tts"),
     "elevenlabs_voice_id": os.environ.get("ELEVENLABS_VOICE_ID", "JBFqnCBsd6RMkjVDRZzb"),
@@ -132,7 +132,7 @@ PROVIDER_CATALOG: Dict[str, Any] = {
             "id": "gemini",
             "name": "Google Gemini (Interactions API)",
             "required_key": "GEMINI_API_KEY",
-            "models": ["gemini-3.8-flash", "gemini-4-neon", "gemini-4-carbon"],
+            "models": ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3.8-flash", "gemini-4-neon", "gemini-4-carbon"],
             "docs_url": "https://aistudio.google.com/docs/models",
         },
         {
